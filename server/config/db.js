@@ -6,7 +6,8 @@ const connectDB = async()=>{
 
     mongoose.connection.on('connected',() => console.log('Database Connected'))
 
-    await mongoose.connect(`${process.env.MONGODB_URI}/JobPortal`)
+    //await mongoose.connect(`${process.env.MONGODB_URI}/JobPortal`)
+    await mongoose.connect(`${process.env.MONGODB_URI}/JobPortal?retryWrites=true&w=majority`);
 }
 
 export default connectDB 
