@@ -1,3 +1,72 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+import { toast } from 'react-toastify'
+import React, { useContext, useEffect, useState } from 'react'
+import { manageJobsData } from '../assets/assets'
+import moment from 'moment'
+import { useNavigate } from 'react-router-dom'
+import { AppContext } from '../context/AppContext'
+import axios from 'axios'
+import Loading from '../components/Loading'
+<<<<<<< HEAD
+
+const ManageJobs = () => {
+  const navigate = useNavigate()
+
+  const [jobs,setJobs] = useState(false)
+
+  const {backendUrl,companyToken} = useContext(AppContext)
+
+  //Function to fetch company Job applications data
+
+  const fetchCompanyJobs = async()=>{
+    try {
+      const {data} = await axios.get(backendUrl+'/api/company/list-jobs',
+      {headers:{token:companyToken}}
+    )
+    if(data.success){
+      setJobs(data.jobsData.reverse())
+      console.log(data.jobsData)
+    }
+    else{
+      toast.error(data.message)
+    }
+    } catch (error) {
+      toast.error(error.message)
+    }
+  }
+
+  //Function to change Job visibility
+  const changeJobVisibilty = async(id)=>{
+    try {
+      const {data} =await axios.post(backendUrl+'/api/company/change-visiblity',
+        {id},
+        {headers:{token:companyToken}}
+      )
+      if(data.success){
+        toast.success(data.message)
+        fetchCompanyJobs()
+      }
+      else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
+  }
+useEffect(()=>{
+  if(companyToken){
+    fetchCompanyJobs()
+  }
+},[companyToken])
+
+
+  return jobs ? jobs.length ===0 ? (<div className='flex items-center justify-center h-[70vh]'>
+    <p className='text-xl sm:text-2xl'>No Jobs Available or Posted</p>
+  </div>):(
+=======
 import React from 'react'
 import { manageJobsData } from '../assets/assets';
 import moment from 'moment';
@@ -6,6 +75,64 @@ import { useNavigate } from 'react-router-dom';
 function ManageJobs() {
   const navigate = useNavigate();
   return (
+>>>>>>> 336f526 (First Commit)
+=======
+
+const ManageJobs = () => {
+  const navigate = useNavigate()
+
+  const [jobs,setJobs] = useState(false)
+
+  const {backendUrl,companyToken} = useContext(AppContext)
+
+  //Function to fetch company Job applications data
+
+  const fetchCompanyJobs = async()=>{
+    try {
+      const {data} = await axios.get(backendUrl+'/api/company/list-jobs',
+      {headers:{token:companyToken}}
+    )
+    if(data.success){
+      setJobs(data.jobsData.reverse())
+      console.log(data.jobsData)
+    }
+    else{
+      toast.error(data.message)
+    }
+    } catch (error) {
+      toast.error(error.message)
+    }
+  }
+
+  //Function to change Job visibility
+  const changeJobVisibilty = async(id)=>{
+    try {
+      const {data} =await axios.post(backendUrl+'/api/company/change-visiblity',
+        {id},
+        {headers:{token:companyToken}}
+      )
+      if(data.success){
+        toast.success(data.message)
+        fetchCompanyJobs()
+      }
+      else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
+  }
+useEffect(()=>{
+  if(companyToken){
+    fetchCompanyJobs()
+  }
+},[companyToken])
+
+
+  return jobs ? jobs.length ===0 ? (<div className='flex items-center justify-center h-[70vh]'>
+    <p className='text-xl sm:text-2xl'>No Jobs Available or Posted</p>
+  </div>):(
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
     <div className='container p-4 max-w-5xl'>
       <div className='overflow-x-auto'>
         <table className='min-w-full bg-white border border-gray-200 max-sm:text-sm'>
@@ -15,11 +142,37 @@ function ManageJobs() {
               <th className='py-2 px-4 border-b text-left'>Job Title</th>
               <th className='py-2 px-4 border-b text-left max-sm:hidden'>Date</th>
               <th className='py-2 px-4 border-b text-left max-sm:hidden'>Location</th>
+<<<<<<< HEAD
+<<<<<<< HEAD
+              <th className='py-2 px-4 border-b text-left text-center'>Applicants</th>
+=======
               <th className='py-2 px-4 border-b text-center'>Applicants</th>
+>>>>>>> 336f526 (First Commit)
+=======
+              <th className='py-2 px-4 border-b text-left text-center'>Applicants</th>
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
               <th className='py-2 px-4 border-b text-left'>Visible</th>
             </tr>
           </thead>
           <tbody>
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+            {jobs.map((job,index)=>(
+              <tr key={index} className='text-gray-700'>
+                <td className='py-2 px-4 border-b max-sm:hidden'>{index+1}</td>
+                <td className='py-2 px-4 border-b'>{job.title}</td>
+                <td className='py-2 px-4 border-b max-sm:hidden'>{moment(job.date).format('ll')}</td>
+                <td className='py-2 px-4 border-b max-sm:hidden'>{job.location}</td>
+                <td className='py-2 px-4 border-b text-center'>{job.applicants}</td>
+                <td className='py-2 px-4 border-b'>
+                  <input onChange={()=>changeJobVisibilty(job._id)} className='scale-125 ml-4' type="checkbox" checked={job.visible}/>
+                </td>
+              </tr>
+            ))}
+<<<<<<< HEAD
+=======
             {manageJobsData.map((job,index) => (<tr key={index} className='text-gray-700'>
               <td className='py-2 px-4 border-b max-sm:hidden'>{index+1}</td>
               <td className='py-2 px-4 border-b'>{job.title}</td>
@@ -29,14 +182,31 @@ function ManageJobs() {
               <td className='py-2 px-4 border-b'>
                 <input className='scale-125 ml-4' type="checkbox" />
                 </td></tr>))}
+>>>>>>> 336f526 (First Commit)
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
           </tbody>
         </table>
       </div>
       <div className='mt-4 flex justify-end'>
+<<<<<<< HEAD
+<<<<<<< HEAD
+        <button onClick={()=>navigate('/dashboard/add-job')} className='bg-black text-white py-2 px-4 rounded'>Add New Job</button>
+      </div>
+    </div>
+  ) : <Loading/>
+=======
         <button onClick={()=>{navigate('/dashboard/add-job')}}className='bg-black text-white py-2 px-4 rounded'>Add new job</button>
       </div>
     </div>
   )
+>>>>>>> 336f526 (First Commit)
+=======
+        <button onClick={()=>navigate('/dashboard/add-job')} className='bg-black text-white py-2 px-4 rounded'>Add New Job</button>
+      </div>
+    </div>
+  ) : <Loading/>
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
 }
 
 export default ManageJobs

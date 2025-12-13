@@ -1,67 +1,162 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+import React, { useContext, useEffect } from 'react'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { assets } from '../assets/assets'
+import { AppContext } from '../context/AppContext'
+<<<<<<< HEAD
+
+const Dashboard = () => {
+    const navigate = useNavigate()
+
+    const {companyData,setCompanyData,setCompanyToken} = useContext(AppContext)
+
+    //Function to logout for company
+    const logout =()=>{
+        setCompanyToken(null)
+        localStorage.removeItem('comapanyToken')
+        setCompanyData(null)
+        navigate('/')
+    }
+    useEffect(()=>{
+        if(companyData){
+            navigate('/dashboard/manage-jobs')
+        }
+    },[companyData])
+     
+  return (
+    <div className='min-h-screen'>
+
+        {/* {NavBar for recruiter Panel} */}
+        <div className='shadow py-4'>
+            <div className='px-5 flex justify-between items-center'>
+                <img onClick={e=>navigate('/')} className='max-sm:w-32 cursor-pointer' src={assets.logo} alt=""/>
+                {companyData && (
+                    <div className='flex items-center gap-3'>
+                    <p className='max-sm:hidden'>Welcome,{companyData.name}</p>
+                    <div className='relative group'>
+                        <img className='w-8 border rounded-full' src={companyData.image} alt=""/>
+                        <div className='absolute hidden group-hover:block top-0 right-0 z-1 text-black rounded pt-12'>
+                            <ul className='list-none m-0 p-2 bg-white rounded-md border text-sm'>
+                                <li onClick={logout} className='py-1 px-2 cursor-pointer pr-10'>Logout</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                )}   
+            </div>
+        </div>
+        <div className='flex items-start'>
+            {/* Left Sidebar with option to add job,manage jobs,view applications*/}
+            <div className='inline-block min-h-screen border-r-2'>
+                <ul className='flex flex-col items-start pt-5 text-gray-800'>
+                    <NavLink className={({isActive})=>`flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-100 border-r-4 border-blue-500'}`} to={'/dashboard/add-job'}>
+                    <img className='min-w-4' src={assets.add_icon} alt="" />
+                    <p className='max-sm:hidden'>Add Job</p>
+                    </NavLink>
+
+                    <NavLink className={({isActive})=>`flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-100 border-r-4 border-blue-500'}`} to={'/dashboard/manage-jobs'}>
+                    <img className='min-w-4' src={assets.home_icon} alt="" />
+                    <p className='max-sm:hidden'>Manage jobs</p>
+                    </NavLink>
+
+                    <NavLink className={({isActive})=>`flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-100 border-r-4 border-blue-500'}`} to={'/dashboard/view-applications'}>
+                    <img className='min-w-4' src={assets.person_tick_icon} alt="" />
+                    <p className='max-sm:hidden'>view Applications</p>
+                    </NavLink>
+                </ul>
+            </div>
+            <div className='flex-1 h-full p-2 sm:p-5'>
+                <Outlet />
+            </div>
+        </div>
+      
+=======
 import React from 'react'
 import { Outlet } from 'react-router-dom'
 import {assets} from '../assets/assets'
 import {useNavigate} from 'react-router-dom';
 import { NavLink } from 'react-router-dom';
 
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
 
 const Dashboard = () => {
-    const navigate = useNavigate(); 
-  return (
-   
-    <div className='min-h-screen'>
-       
-        {/* navbar recruiter panel*/}
-        <div className='shadow py-4'>
-            <div className='flex justify-between items-center px-5'>
-                <img onClick={e=>navigate('/')} className='max-sm:w-32 cursor-pointer' src={assets.logo} alt="" />
-                <div className='flex items-center gap-3'>
-                    <p className='max-sm:hidden'>Welcome, Recruiter</p>
-                    <div className='relative group'>
-                        
-                        <img className='w-8 border rounded-full' src={assets.company_icon} alt="" />
-                        <div className='absolute bg-white right-0 top-10 z-10 hidden group-hover:block text-black rounded pt-12'>
-                            <ul className='list-none m-0 bg-white rounded-md border text-sm'>
-                                <li className='py-1 px-4 cursor-pointer pr-10'>Logout</li>
-                            </ul>
+    const navigate = useNavigate()
 
+    const {companyData,setCompanyData,setCompanyToken} = useContext(AppContext)
+
+    //Function to logout for company
+    const logout =()=>{
+        setCompanyToken(null)
+        localStorage.removeItem('comapanyToken')
+        setCompanyData(null)
+        navigate('/')
+    }
+    useEffect(()=>{
+        if(companyData){
+            navigate('/dashboard/manage-jobs')
+        }
+    },[companyData])
+     
+  return (
+    <div className='min-h-screen'>
+
+        {/* {NavBar for recruiter Panel} */}
+        <div className='shadow py-4'>
+            <div className='px-5 flex justify-between items-center'>
+                <img onClick={e=>navigate('/')} className='max-sm:w-32 cursor-pointer' src={assets.logo} alt=""/>
+                {companyData && (
+                    <div className='flex items-center gap-3'>
+                    <p className='max-sm:hidden'>Welcome,{companyData.name}</p>
+                    <div className='relative group'>
+                        <img className='w-8 border rounded-full' src={companyData.image} alt=""/>
+                        <div className='absolute hidden group-hover:block top-0 right-0 z-1 text-black rounded pt-12'>
+                            <ul className='list-none m-0 p-2 bg-white rounded-md border text-sm'>
+                                <li onClick={logout} className='py-1 px-2 cursor-pointer pr-10'>Logout</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
+                )}   
             </div>
         </div>
-
         <div className='flex items-start'>
-            { /* left sidebar */}
+            {/* Left Sidebar with option to add job,manage jobs,view applications*/}
             <div className='inline-block min-h-screen border-r-2'>
-                
-                <ul className='flex flex-col text-gray-800 gap-4 pt-5'>
-                    <NavLink className={({isActive})=> `flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-700 border-r-4 border-blue-500'}`} to={'/dashboard/add-job'}>
-                       <img className='min-w-4' src={assets.add_icon} alt="" />
-                       <p className='max-sm:hidden'>Add Job</p>
+                <ul className='flex flex-col items-start pt-5 text-gray-800'>
+                    <NavLink className={({isActive})=>`flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-100 border-r-4 border-blue-500'}`} to={'/dashboard/add-job'}>
+                    <img className='min-w-4' src={assets.add_icon} alt="" />
+                    <p className='max-sm:hidden'>Add Job</p>
                     </NavLink>
 
-                    <NavLink className={({isActive})=> `flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-700 border-r-4 border-blue-500'}`} to={'/dashboard/manage-jobs'}>
-                       <img className='min-w-4' src={assets.home_icon} alt="" />
-                       <p className='max-sm:hidden'> Manage Application</p>
+                    <NavLink className={({isActive})=>`flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-100 border-r-4 border-blue-500'}`} to={'/dashboard/manage-jobs'}>
+                    <img className='min-w-4' src={assets.home_icon} alt="" />
+                    <p className='max-sm:hidden'>Manage jobs</p>
                     </NavLink>
 
-                    <NavLink className={({isActive})=> `flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-700 border-r-4 border-blue-500'}`} to={'/dashboard/view-applications'}>
-                       <img className='min-w-4' src={assets.person_tick_icon} alt="" />
-                       <p className='max-sm:hidden'>View Application</p>
+                    <NavLink className={({isActive})=>`flex items-center p-3 sm:px-6 gap-2 w-full hover:bg-gray-100 ${isActive && 'bg-blue-100 border-r-4 border-blue-500'}`} to={'/dashboard/view-applications'}>
+                    <img className='min-w-4' src={assets.person_tick_icon} alt="" />
+                    <p className='max-sm:hidden'>view Applications</p>
                     </NavLink>
                 </ul>
             </div>
-            <div>
+            <div className='flex-1 h-full p-2 sm:p-5'>
                 <Outlet />
             </div>
-          
         </div>
+<<<<<<< HEAD
        
 
 
 
         
+>>>>>>> 336f526 (First Commit)
+=======
+      
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
     </div>
   )
 }

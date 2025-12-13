@@ -4,7 +4,15 @@ const Footer = () => {
   return (
     <div className='container px-4 2xl:px-20 mx-auto flex items-center justify-between gap-4 py-3 mt-20'>
       <img width={160} src={assets.logo} alt="" />
+<<<<<<< HEAD
+<<<<<<< HEAD
+      <p className='flex-1 border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>Copyright @SuvethaWorks | All rights reserved</p>
+=======
       <p className='flex-1 border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>Copyright @Shreyaa.dev | All rights reserved</p>
+>>>>>>> 336f526 (First Commit)
+=======
+      <p className='flex-1 border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>Copyright @SuvethaWorks | All rights reserved</p>
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
       <div className='flex gap-2.5'>
       <img src={assets.facebook_icon} alt="" />
       <img src={assets.twitter_icon} alt="" />

@@ -1,3 +1,99 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+import React, {useContext,useState,useEffect} from 'react'
+import {useNavigate, useParams} from 'react-router-dom'
+import {AppContext} from '../context/AppContext'
+import Loading from '../components/Loading'; 
+import Navbar from '../components/Navbar'; 
+import { assets } from '../assets/assets';
+import kconvert from 'k-converter';
+import moment from 'moment';
+import JobCard from '../components/JobCard'; // adjust the path as needed
+import Footer from '../components/Footer';
+import axios from 'axios';
+import { toast } from 'react-toastify';
+import { useAuth } from '@clerk/clerk-react';
+
+const Applyjob = () => {
+<<<<<<< HEAD
+
+  const {id} = useParams()
+
+  const {getToken} =useAuth()
+
+  const navigate = useNavigate()
+
+  const [JobData,setJobData]=useState(null)
+
+  const[isAlreadyApplied ,setIsAlreadyApplied] = useState(false)
+
+  const {jobs,backendUrl,userData,userApplications,fetchUserApplications} = useContext(AppContext)
+
+  const fetchJob = async()=>{
+    const {data} =await axios.get(backendUrl+`/api/jobs/${id}`)
+    try {
+      if(data.success){
+      setJobData(data.job)
+    } else{
+      toast.error(data.message)
+    }
+    } catch (error) {
+      toast.error(error.message)
+    } 
+  }
+
+  const applyHandler = async()=>{
+    try {
+      if(!userData){
+        return toast.error('Login to apply for jobs')
+      }
+
+      if(!userData.resume){
+        navigate('/applications')
+        return toast.error('Upload resume to apply')
+      }
+
+      const token = await getToken()
+      const {data} = await axios.post(backendUrl+'/api/users/apply',
+        {jobId:JobData._id},
+        {headers:{Authorization:` Bearer ${token}`}}
+      )
+      if(data.success){
+        toast.success(data.message)
+        fetchUserApplications()
+      } else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
+  }
+
+  const checkAlreadyApplied =()=>{
+    const hasApplied = userApplications.some(item=>item.jobId._id===JobData._id)
+    setIsAlreadyApplied(hasApplied)
+
+  }
+
+  useEffect(()=>{
+    fetchJob()
+  },[id])
+
+  useEffect(()=>{
+    if(userApplications.length>0 && JobData){
+      checkAlreadyApplied()
+    }
+  },[JobData,userApplications,id])
+
+
+  return JobData ? (
+    <>
+      <Navbar />
+      <div className='min-h-screen flex flex-col py-10 container px-4 2xl:px-20 mx-auto'>
+        <div className='bg-white text-black rounded-lg w-ful'>
+=======
 import React from 'react'
 import { useParams } from 'react-router-dom'
 import { useContext,useEffect, useState } from 'react'
@@ -9,31 +105,88 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { assets } from '../assets/assets'
 import JobCard from '../components/JobCard';
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
 
-const ApplyJob = () => {
   const {id} = useParams()
-  const [JobData,setJobData]=useState(null)
-  const {jobs}=useContext(AppContext)
 
-  const fetchJob = async() =>{
-    const data=jobs.find(job=> String(job._id)=== String(id))
-    if(data){
-      setJobData(data)
-      console.log(data)
+  const {getToken} =useAuth()
+
+  const navigate = useNavigate()
+
+  const [JobData,setJobData]=useState(null)
+
+  const[isAlreadyApplied ,setIsAlreadyApplied] = useState(false)
+
+  const {jobs,backendUrl,userData,userApplications,fetchUserApplications} = useContext(AppContext)
+
+  const fetchJob = async()=>{
+    const {data} =await axios.get(backendUrl+`/api/jobs/${id}`)
+    try {
+      if(data.success){
+      setJobData(data.job)
+    } else{
+      toast.error(data.message)
+    }
+    } catch (error) {
+      toast.error(error.message)
+    } 
+  }
+
+  const applyHandler = async()=>{
+    try {
+      if(!userData){
+        return toast.error('Login to apply for jobs')
+      }
+
+      if(!userData.resume){
+        navigate('/applications')
+        return toast.error('Upload resume to apply')
+      }
+
+      const token = await getToken()
+      const {data} = await axios.post(backendUrl+'/api/users/apply',
+        {jobId:JobData._id},
+        {headers:{Authorization:` Bearer ${token}`}}
+      )
+      if(data.success){
+        toast.success(data.message)
+        fetchUserApplications()
+      } else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
     }
   }
+
+  const checkAlreadyApplied =()=>{
+    const hasApplied = userApplications.some(item=>item.jobId._id===JobData._id)
+    setIsAlreadyApplied(hasApplied)
+
+  }
+
   useEffect(()=>{
-    if(jobs.length>0){     
-    
     fetchJob()
+  },[id])
+
+  useEffect(()=>{
+    if(userApplications.length>0 && JobData){
+      checkAlreadyApplied()
     }
-  },[id,jobs])
+  },[JobData,userApplications,id])
+
 
   return JobData ? (
     <>
-    <Navbar />
+      <Navbar />
       <div className='min-h-screen flex flex-col py-10 container px-4 2xl:px-20 mx-auto'>
+<<<<<<< HEAD
         <div className='bg-white text-black rounded-lg w-full'>
+>>>>>>> 336f526 (First Commit)
+=======
+        <div className='bg-white text-black rounded-lg w-ful'>
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
           <div className='flex justify-center md:justify-between flwx-wrap gap-8 px-14 py-20 mb-6 bg-sky-50 border border-sky-400 rounded-xl'>
             <div className='flex flex-col md:flex-row items-center'>
               <img className='h-24 bg-white rounded-lg p-4 mr-4 max-md:mb-4 border' src={JobData.companyId.image} alt="" />
@@ -60,38 +213,86 @@ const ApplyJob = () => {
               </div>
             </div>
             <div className='flex flex-col justify-center text-end text-sm max-md:mx-auto max-md:text-center'>
-              <button className='bg-blue-600 p-2.5 px-10 text-white rounded '> Apply Now</button>
+<<<<<<< HEAD
+<<<<<<< HEAD
+              <button onClick={applyHandler} className='bg-blue-600 p-2.5 px-10 text-white rounded '>{isAlreadyApplied?'Already Applied':'Apply Now'}</button>
               <p className='mt-1 text-gray-600'>Posted {moment(JobData.date).fromNow()} </p>
             </div>
           </div>
-           <div className='flex flex-col lg:flex-row justify-between items-start'>
+
+          <div className='flex flex-col lg:flex-row justify-between items-start'>
             <div className='w-full lg:w-2/3'>
               <h2 className='font-bold text-2xl mb-4'>Job description</h2>
               <div className ='rich-text' dangerouslySetInnerHTML={{__html:JobData.description}}></div>
+              <button onClick={applyHandler} className='bg-blue-600 p-2.5 px-10 text-white rounded mt-10'>{isAlreadyApplied?'Already Applied':'Apply Now'}</button>
+=======
+              <button className='bg-blue-600 p-2.5 px-10 text-white rounded '> Apply Now</button>
+=======
+              <button onClick={applyHandler} className='bg-blue-600 p-2.5 px-10 text-white rounded '>{isAlreadyApplied?'Already Applied':'Apply Now'}</button>
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+              <p className='mt-1 text-gray-600'>Posted {moment(JobData.date).fromNow()} </p>
+            </div>
+          </div>
+
+          <div className='flex flex-col lg:flex-row justify-between items-start'>
+            <div className='w-full lg:w-2/3'>
+              <h2 className='font-bold text-2xl mb-4'>Job description</h2>
+              <div className ='rich-text' dangerouslySetInnerHTML={{__html:JobData.description}}></div>
+<<<<<<< HEAD
               <button className='bg-blue-600 p-2.5 px-10 text-white rounded '> Apply Now</button>
               {/*<button onClick={applyHandler} className='bg-blue-600 p-2.5 px-10 text-white rounded mt-10'>{isAlreadyApplied?'Already Applied':'Apply Now'}</button>*/}
+>>>>>>> 336f526 (First Commit)
+=======
+              <button onClick={applyHandler} className='bg-blue-600 p-2.5 px-10 text-white rounded mt-10'>{isAlreadyApplied?'Already Applied':'Apply Now'}</button>
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
             </div>
             <div className='w-full lg;w-1/3 mt-8 lg:mt-0 lg:ml-8 space-y-5'>
               {/* Right section More Jobs */}
               <h2>More Jobs From {JobData.companyId.name}</h2>
               {jobs.filter(job=>job._id !==JobData._id && job.companyId._id ===JobData.companyId._id)
-              .filter(job=> true).slice(0,4)
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+              .filter(job=>{
+                //set of applied jobids
+                const appliedJobsIds = new Set(userApplications.map(app=>app.jobId && app.jobId._id))
+                //Return true if the user has not aplliedn for the job
+                return !appliedJobsIds.has(job._id)
+              }).slice(0,4)
+<<<<<<< HEAD
               .map((job,index)=><JobCard key={index} job={job}/>)}
             </div>
           </div>
-
-
-
-
+        </div>
       </div>
-    </div>
-    <Footer/>
-
+      <Footer/>
     </>
-  ):(
-
-  <Loading/>    
+  ) : (
+    <Loading />
   )
 }
 
+export default Applyjob
+=======
+              .filter(job=> true).slice(0,4)
+=======
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+              .map((job,index)=><JobCard key={index} job={job}/>)}
+            </div>
+          </div>
+        </div>
+      </div>
+      <Footer/>
+    </>
+  ) : (
+    <Loading />
+  )
+}
+
+<<<<<<< HEAD
 export default ApplyJob
+>>>>>>> 336f526 (First Commit)
+=======
+export default Applyjob
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)

@@ -108,6 +108,14 @@ export const postJob = async(req,res)=>{
     const {title,description,location,salary,level,category}= req.body
 
     const companyId = req.company._id
+<<<<<<< HEAD
+<<<<<<< HEAD
+    /* console.log(companyId,{title,description,location,salary}); */
+=======
+>>>>>>> be47279 (Initial commit)
+=======
+    /* console.log(companyId,{title,description,location,salary}); */
+>>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
 
     try {
         const newJob = new Job({
