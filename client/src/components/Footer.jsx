@@ -6,6 +6,7 @@ const Footer = () => {
       <img width={160} src={assets.logo} alt="" />
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       <p className='flex-1 border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>Copyright @SuvethaWorks | All rights reserved</p>
 =======
       <p className='flex-1 border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>Copyright @Shreyaa.dev | All rights reserved</p>
@@ -13,6 +14,9 @@ const Footer = () => {
 =======
       <p className='flex-1 border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>Copyright @SuvethaWorks | All rights reserved</p>
 >>>>>>> 82a919a (Feat: Implement robust error handling in clerk webhook for Mongoose debugging)
+=======
+      <p className='flex-1 border-gray-400 pl-4 text-sm text-gray-500 max-sm:hidden'>Copyright @SuvethaNewWorks | All rights reserved</p>
+>>>>>>> 889095f (Feat:Frontendchange to push)
       <div className='flex gap-2.5'>
       <img src={assets.facebook_icon} alt="" />
       <img src={assets.twitter_icon} alt="" />
